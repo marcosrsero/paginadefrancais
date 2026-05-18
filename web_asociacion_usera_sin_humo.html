@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respira Usera | Asociación contra el consumo de porros</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --dark: #151515;
+      --muted: #5f5b53;
+      --green: #265c3f;
+      --green-2: #3f7b56;
+      --cream: #fff9ed;
+      --orange: #f2a541;
+      --red: #d84b3a;
+      --card: #ffffff;
+      --shadow: 0 20px 50px rgba(21, 21, 21, 0.12);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      width: min(1180px, calc(100% - 32px));
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      background: rgba(255, 249, 237, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(21, 21, 21, 0.08);
+      border-radius: 999px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      box-shadow: 0 10px 30px rgba(21, 21, 21, 0.08);
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .language-switcher {
+      position: relative;
+    }
+
+    .lang-toggle,
+    .menu-btn {
+      border: 0;
+      background: var(--dark);
+      color: white;
+      border-radius: 999px;
+      padding: 11px 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 190px;
+      background: var(--cream);
+      border: 1px solid rgba(21, 21, 21, 0.1);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .lang-menu.open {
+      display: grid;
+    }
+
+    .lang-option {
+      border: 0;
+      background: transparent;
+      padding: 11px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 850;
+      color: var(--dark);
+    }
+
+    .lang-option:hover,
+    .lang-option.active {
+      background: #eef5ed;
+      color: var(--green);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      width: min(1180px, calc(100% - 32px));
+      margin: 42px auto 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: var(--green);
+      color: white;
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 64px);
+      position: relative;
+      overflow: hidden;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(242, 165, 65, 0.32);
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      left: -90px;
+      bottom: -90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 800;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      margin: 34px 0 22px;
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .hero-main p {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 900;
+      transition: 0.2s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 22px;
+    }
+
+    .poster {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 30px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(21, 21, 21, 0.08);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster::after {
+      content: "NO HUMO";
+      position: absolute;
+      right: 24px;
+      bottom: 10px;
+      font-size: 5.4rem;
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.09em;
+      color: rgba(38, 92, 63, 0.09);
+      transform: rotate(-4deg);
+    }
+
+    .poster h2 {
+      font-size: clamp(2rem, 4vw, 3.7rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      max-width: 360px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .poster p {
+      color: var(--muted);
+      font-weight: 700;
+      max-width: 390px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card {
+      background: var(--dark);
+      color: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 4.4rem;
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .stat-card p {
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 700;
+    }
+
+    section {
+      width: min(1180px, calc(100% - 32px));
+      margin: 90px auto 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.07em;
+      max-width: 760px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 430px;
+      font-weight: 700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(21, 21, 21, 0.08);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 12px 34px rgba(21, 21, 21, 0.06);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #eef5ed;
+      color: var(--green);
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .story {
+      background: var(--dark);
+      color: white;
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 50px);
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .story::before {
+      content: "Usera";
+      position: absolute;
+      right: -26px;
+      bottom: -14px;
+      color: rgba(255, 255, 255, 0.06);
+      font-size: 8rem;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+    }
+
+    .story h2 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.96;
+      letter-spacing: -0.07em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.05rem;
+      font-weight: 700;
+      max-width: 620px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .myths {
+      display: grid;
+      gap: 14px;
+    }
+
+    .myth {
+      background: var(--cream);
+      border: 1px solid rgba(21, 21, 21, 0.08);
+      border-radius: 24px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .myth span {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--red);
+      font-weight: 900;
+    }
+
+    .myth h3 {
+      font-size: 1.22rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 5px;
+    }
+
+    .myth p {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .program {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .program-item {
+      background: var(--green);
+      color: white;
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .program-item:nth-child(even) {
+      background: var(--green-2);
+    }
+
+    .program-item small {
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .program-item h3 {
+      font-size: 1.55rem;
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      margin: 14px 0;
+    }
+
+    .program-item p {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 700;
+    }
+
+    .quiz-box {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid rgba(21, 21, 21, 0.08);
+      padding: clamp(24px, 4vw, 46px);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .quiz-box h2 {
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+
+    .quiz-box p {
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer {
+      border: 2px solid rgba(21, 21, 21, 0.1);
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+
+    .answer:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .answer.correct {
+      background: #e7f5e8;
+      border-color: var(--green);
+    }
+
+    .answer.wrong {
+      background: #ffe9e5;
+      border-color: var(--red);
+    }
+
+    #quizResult {
+      margin-top: 12px;
+      font-weight: 900;
+      color: var(--green);
+      min-height: 26px;
+    }
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      border-radius: var(--radius);
+      padding: clamp(28px, 5vw, 54px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact h2 {
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 700;
+      max-width: 480px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    select option {
+      color: var(--dark);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    form button {
+      border: 0;
+      width: fit-content;
+    }
+
+    #formMsg {
+      color: var(--orange);
+      font-weight: 900;
+      min-height: 24px;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 40px auto 30px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 1050px) {
+      .topbar {
+        border-radius: 24px;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        border-radius: 24px;
+        padding: 18px;
+        flex-direction: column;
+        align-items: start;
+        border: 1px solid rgba(21, 21, 21, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .split,
+      .quiz-box,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        min-height: auto;
+      }
+
+      .cards,
+      .program {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand span:last-child {
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-wrap {
+        gap: 8px;
+      }
+
+      .lang-toggle,
+      .menu-btn {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+
+      .lang-menu {
+        right: -48px;
+      }
+
+      .cards,
+      .program {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 3.7rem;
+      }
+
+      .poster::after {
+        font-size: 4rem;
+      }
+
+      section {
+        margin-top: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio" data-i18n-aria="ariaHome">
+      <span class="logo">RU</span>
+      <span>Respira Usera</span>
+    </a>
+
+    <div class="nav-wrap">
+      <nav id="nav">
+        <a href="#riesgos" data-i18n="navRisks">Riesgos</a>
+        <a href="#mitos" data-i18n="navMyths">Mitos</a>
+        <a href="#actividades" data-i18n="navActivities">Actividades</a>
+        <a href="#contacto" data-i18n="navJoin">Únete</a>
+      </nav>
+
+      <div class="language-switcher">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma" data-i18n-aria="ariaLanguage">
+          🌐 <span id="currentLang">Español</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button class="lang-option active" type="button" data-lang="es">🇪🇸 Español</button>
+          <button class="lang-option" type="button" data-lang="en">🇬🇧 English</button>
+          <button class="lang-option" type="button" data-lang="fr">🇫🇷 Français</button>
+        </div>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" data-i18n="menu" data-i18n-aria="ariaMenu">Menú</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div class="hero-main">
+        <div>
+          <span class="badge" data-i18n="badge">Asociación juvenil de Usera · Madrid</span>
+          <h1 data-i18n="heroTitle">En Usera se respira mejor sin humo.</h1>
+          <p data-i18n="heroText">No vamos de juzgar a nadie. Vamos de hablar claro: los porros pueden afectar a la memoria, la concentración, el ánimo, los estudios y la seguridad. Tener información también es tener libertad.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto" data-i18n="ctaJoin">Quiero participar</a>
+            <a class="btn btn-secondary" href="#mitos" data-i18n="ctaMyths">Ver mitos rápidos</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <article class="poster">
+          <div>
+            <p class="eyebrow" data-i18n="posterEyebrow">Campaña de barrio</p>
+            <h2 data-i18n="posterTitle">Menos humo. Más planes.</h2>
+          </div>
+          <p data-i18n="posterText">Talleres, charlas y actividades para jóvenes de Usera que prefieren cuidarse sin sentirse señalados.</p>
+        </article>
+
+        <article class="stat-card">
+          <strong>25</strong>
+          <p data-i18n="statText">El cerebro sigue desarrollándose hasta aproximadamente los 25 años. Por eso, empezar joven puede tener más impacto.</p>
+        </article>
+      </aside>
+    </div>
+
+    <section id="riesgos">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="risksEyebrow">Lo importante</p>
+          <h2 class="section-title" data-i18n="risksTitle">No es solo “un porro y ya”.</h2>
+        </div>
+        <p class="section-desc" data-i18n="risksDesc">El problema no es parecer duro ni dar miedo. El problema es que mucha gente empieza pensando que no pasa nada y luego nota cambios.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">🧠</div>
+          <h3 data-i18n="card1Title">Puede tocar la cabeza</h3>
+          <p data-i18n="card1Text">El cannabis puede afectar a la atención, la memoria, el aprendizaje y la toma de decisiones, justo lo que necesitas para estudiar y vivir tranquilo.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">😵‍💫</div>
+          <h3 data-i18n="card2Title">No siempre relaja</h3>
+          <p data-i18n="card2Text">A algunas personas les puede provocar ansiedad, paranoia, bajones o sensación de perder el control, sobre todo si consumen mucho o empiezan pronto.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🚗</div>
+          <h3 data-i18n="card3Title">Conducir no es juego</h3>
+          <p data-i18n="card3Text">Consumir puede reducir reflejos, coordinación y atención. Si además se mezcla con alcohol, el riesgo aumenta todavía más.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mitos">
+      <div class="split">
+        <article class="story">
+          <div>
+            <p class="eyebrow" data-i18n="mythsEyebrow">Sin sermones</p>
+            <h2 data-i18n="mythsTitle">Lo que se dice en el barrio vs. lo que conviene saber.</h2>
+          </div>
+          <p data-i18n="mythsText">En Respira Usera creemos que la prevención funciona mejor cuando se habla normal: con ejemplos reales, sin humillar a nadie y sin vender humo.</p>
+        </article>
+
+        <div class="myths">
+          <article class="myth">
+            <span>1</span>
+            <div>
+              <h3 data-i18n="myth1Title">“Es natural, entonces no hace daño.”</h3>
+              <p data-i18n="myth1Text">Natural no significa seguro. También depende de la edad, la frecuencia, la cantidad de THC y si se mezcla con otras sustancias.</p>
+            </div>
+          </article>
+
+          <article class="myth">
+            <span>2</span>
+            <div>
+              <h3 data-i18n="myth2Title">“Yo controlo, no me engancho.”</h3>
+              <p data-i18n="myth2Text">La dependencia puede aparecer poco a poco: cuando lo necesitas para dormir, desconectar, comer o estar con tus amigos.</p>
+            </div>
+          </article>
+
+          <article class="myth">
+            <span>3</span>
+            <div>
+              <h3 data-i18n="myth3Title">“Solo afecta mientras vas colocado.”</h3>
+              <p data-i18n="myth3Text">Puede afectar al rendimiento, a la concentración y a la motivación incluso cuando ya no parece que estés bajo sus efectos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="activitiesEyebrow">Qué hacemos</p>
+          <h2 class="section-title" data-i18n="activitiesTitle">Planes para cambiar el ambiente.</h2>
+        </div>
+        <p class="section-desc" data-i18n="activitiesDesc">La idea es dar alternativas reales: deporte, arte, conversación y ayuda. Porque decir “no fumes” sin ofrecer nada más no sirve de mucho.</p>
+      </div>
+
+      <div class="program">
+        <article class="program-item">
+          <div>
+            <small data-i18n="dayMonday">Lunes</small>
+            <h3 data-i18n="activity1Title">Charlas sin filtro</h3>
+          </div>
+          <p data-i18n="activity1Text">Espacios cortos para hablar de presión social, ansiedad, consumo y decisiones.</p>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <small data-i18n="dayWednesday">Miércoles</small>
+            <h3 data-i18n="activity2Title">Deporte en Pradolongo</h3>
+          </div>
+          <p data-i18n="activity2Text">Quedadas para moverse, despejar la cabeza y conocer gente sin humo de por medio.</p>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <small data-i18n="dayFriday">Viernes</small>
+            <h3 data-i18n="activity3Title">Arte contra el humo</h3>
+          </div>
+          <p data-i18n="activity3Text">Carteles, vídeos, fotografía y música para lanzar mensajes desde el propio barrio.</p>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <small data-i18n="dayAlways">Siempre</small>
+            <h3 data-i18n="activity4Title">Ayuda cercana</h3>
+          </div>
+          <p data-i18n="activity4Text">Orientación para jóvenes o familias que no saben cómo empezar una conversación.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Quiz rápido" data-i18n-aria="ariaQuiz">
+      <div class="quiz-box">
+        <div>
+          <p class="eyebrow" data-i18n="quizEyebrow">Pregunta rápida</p>
+          <h2 data-i18n="quizTitle">¿Cuál es una señal de alerta?</h2>
+          <p data-i18n="quizText">Elige la respuesta correcta. Es un mini test para que la web tenga algo interactivo.</p>
+        </div>
+
+        <div>
+          <div class="answers">
+            <button class="answer" data-correct="false" data-i18n="answer1">Fumar solo en vacaciones y olvidarlo después.</button>
+            <button class="answer" data-correct="true" data-i18n="answer2">Necesitar fumar para dormir, relajarse o estar con amigos.</button>
+            <button class="answer" data-correct="false" data-i18n="answer3">Hablar del tema con alguien de confianza.</button>
+          </div>
+          <p id="quizResult"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contact">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">Participa</p>
+          <h2 data-i18n="contactTitle">Haz que Usera respire mejor.</h2>
+          <p data-i18n="contactText">Apúntate como voluntario, propón una actividad o pide información. Este formulario es de ejemplo y no envía datos reales.</p>
+        </div>
+
+        <form id="contactForm">
+          <input type="text" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="namePlaceholder" required />
+          <input type="email" name="email" placeholder="Tu email" data-i18n-placeholder="emailPlaceholder" required />
+          <select name="interes" required>
+            <option value="" data-i18n="selectDefault">Quiero...</option>
+            <option data-i18n="selectVolunteer">Ser voluntario/a</option>
+            <option data-i18n="selectActivity">Proponer una actividad</option>
+            <option data-i18n="selectInfo">Pedir información</option>
+            <option data-i18n="selectSchool">Colaborar desde mi centro educativo</option>
+          </select>
+          <textarea name="mensaje" placeholder="Escribe tu mensaje" data-i18n-placeholder="messagePlaceholder"></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="sendButton">Enviar mensaje</button>
+          <p id="formMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerLeft">© 2026 Respira Usera · Asociación juvenil ficticia para campaña escolar</p>
+    <p>
+      <span data-i18n="footerRight">Información basada en fuentes de salud pública:</span>
+      <a href="https://pnsd.sanidad.gob.es/" target="_blank" rel="noreferrer">Ministerio de Sanidad</a>,
+      <a href="https://www.cdc.gov/cannabis/" target="_blank" rel="noreferrer">CDC</a>
+    </p>
+  </footer>
+
+  <script>
+    const translations = {
+      es: {
+        langName: 'Español', ariaHome: 'Ir al inicio', ariaLanguage: 'Cambiar idioma', ariaMenu: 'Abrir menú', ariaQuiz: 'Quiz rápido', menu: 'Menú',
+        navRisks: 'Riesgos', navMyths: 'Mitos', navActivities: 'Actividades', navJoin: 'Únete',
+        badge: 'Asociación juvenil de Usera · Madrid',
+        heroTitle: 'En Usera se respira mejor sin humo.',
+        heroText: 'No vamos de juzgar a nadie. Vamos de hablar claro: los porros pueden afectar a la memoria, la concentración, el ánimo, los estudios y la seguridad. Tener información también es tener libertad.',
+        ctaJoin: 'Quiero participar', ctaMyths: 'Ver mitos rápidos',
+        posterEyebrow: 'Campaña de barrio', posterTitle: 'Menos humo. Más planes.', posterText: 'Talleres, charlas y actividades para jóvenes de Usera que prefieren cuidarse sin sentirse señalados.', statText: 'El cerebro sigue desarrollándose hasta aproximadamente los 25 años. Por eso, empezar joven puede tener más impacto.',
+        risksEyebrow: 'Lo importante', risksTitle: 'No es solo “un porro y ya”.', risksDesc: 'El problema no es parecer duro ni dar miedo. El problema es que mucha gente empieza pensando que no pasa nada y luego nota cambios.', card1Title: 'Puede tocar la cabeza', card1Text: 'El cannabis puede afectar a la atención, la memoria, el aprendizaje y la toma de decisiones, justo lo que necesitas para estudiar y vivir tranquilo.', card2Title: 'No siempre relaja', card2Text: 'A algunas personas les puede provocar ansiedad, paranoia, bajones o sensación de perder el control, sobre todo si consumen mucho o empiezan pronto.', card3Title: 'Conducir no es juego', card3Text: 'Consumir puede reducir reflejos, coordinación y atención. Si además se mezcla con alcohol, el riesgo aumenta todavía más.',
+        mythsEyebrow: 'Sin sermones', mythsTitle: 'Lo que se dice en el barrio vs. lo que conviene saber.', mythsText: 'En Respira Usera creemos que la prevención funciona mejor cuando se habla normal: con ejemplos reales, sin humillar a nadie y sin vender humo.', myth1Title: '“Es natural, entonces no hace daño.”', myth1Text: 'Natural no significa seguro. También depende de la edad, la frecuencia, la cantidad de THC y si se mezcla con otras sustancias.', myth2Title: '“Yo controlo, no me engancho.”', myth2Text: 'La dependencia puede aparecer poco a poco: cuando lo necesitas para dormir, desconectar, comer o estar con tus amigos.', myth3Title: '“Solo afecta mientras vas colocado.”', myth3Text: 'Puede afectar al rendimiento, a la concentración y a la motivación incluso cuando ya no parece que estés bajo sus efectos.',
+        activitiesEyebrow: 'Qué hacemos', activitiesTitle: 'Planes para cambiar el ambiente.', activitiesDesc: 'La idea es dar alternativas reales: deporte, arte, conversación y ayuda. Porque decir “no fumes” sin ofrecer nada más no sirve de mucho.', dayMonday: 'Lunes', dayWednesday: 'Miércoles', dayFriday: 'Viernes', dayAlways: 'Siempre', activity1Title: 'Charlas sin filtro', activity1Text: 'Espacios cortos para hablar de presión social, ansiedad, consumo y decisiones.', activity2Title: 'Deporte en Pradolongo', activity2Text: 'Quedadas para moverse, despejar la cabeza y conocer gente sin humo de por medio.', activity3Title: 'Arte contra el humo', activity3Text: 'Carteles, vídeos, fotografía y música para lanzar mensajes desde el propio barrio.', activity4Title: 'Ayuda cercana', activity4Text: 'Orientación para jóvenes o familias que no saben cómo empezar una conversación.',
+        quizEyebrow: 'Pregunta rápida', quizTitle: '¿Cuál es una señal de alerta?', quizText: 'Elige la respuesta correcta. Es un mini test para que la web tenga algo interactivo.', answer1: 'Fumar solo en vacaciones y olvidarlo después.', answer2: 'Necesitar fumar para dormir, relajarse o estar con amigos.', answer3: 'Hablar del tema con alguien de confianza.', correctMsg: 'Correcto: cuando una sustancia se vuelve necesaria para funcionar, es señal de alerta.', wrongMsg: 'Casi. La señal de alerta es necesitar fumar para dormir, relajarse o socializar.',
+        contactEyebrow: 'Participa', contactTitle: 'Haz que Usera respire mejor.', contactText: 'Apúntate como voluntario, propón una actividad o pide información. Este formulario es de ejemplo y no envía datos reales.', namePlaceholder: 'Tu nombre', emailPlaceholder: 'Tu email', selectDefault: 'Quiero...', selectVolunteer: 'Ser voluntario/a', selectActivity: 'Proponer una actividad', selectInfo: 'Pedir información', selectSchool: 'Colaborar desde mi centro educativo', messagePlaceholder: 'Escribe tu mensaje', sendButton: 'Enviar mensaje', formMsg: 'Mensaje preparado. En una web real se conectaría a un correo o base de datos.',
+        footerLeft: '© 2026 Respira Usera · Asociación juvenil ficticia para campaña escolar', footerRight: 'Información basada en fuentes de salud pública:'
+      },
+
+      en: {
+        langName: 'English', ariaHome: 'Go to home', ariaLanguage: 'Change language', ariaMenu: 'Open menu', ariaQuiz: 'Quick quiz', menu: 'Menu',
+        navRisks: 'Risks', navMyths: 'Myths', navActivities: 'Activities', navJoin: 'Join us',
+        badge: 'Youth association in Usera · Madrid',
+        heroTitle: 'Usera breathes better without smoke.',
+        heroText: 'We are not here to judge anyone. We are here to speak clearly: cannabis joints can affect memory, concentration, mood, studies and safety. Having information is also having freedom.',
+        ctaJoin: 'I want to join', ctaMyths: 'See quick myths',
+        posterEyebrow: 'Neighbourhood campaign', posterTitle: 'Less smoke. More plans.', posterText: 'Workshops, talks and activities for young people in Usera who want to take care of themselves without feeling judged.', statText: 'The brain keeps developing until around age 25. That is why starting young can have a bigger impact.',
+        risksEyebrow: 'What matters', risksTitle: 'It is not just “one joint and that’s it”.', risksDesc: 'The issue is not about sounding tough or scary. The issue is that many people start thinking nothing will happen, and then they notice changes.', card1Title: 'It can affect the mind', card1Text: 'Cannabis can affect attention, memory, learning and decision-making, exactly what you need to study and live calmly.', card2Title: 'It does not always relax you', card2Text: 'For some people it can cause anxiety, paranoia, low mood or a feeling of losing control, especially with heavy use or early use.', card3Title: 'Driving is not a game', card3Text: 'Using it can reduce reflexes, coordination and attention. If it is mixed with alcohol, the risk becomes even higher.',
+        mythsEyebrow: 'No lectures', mythsTitle: 'What people say in the neighbourhood vs. what you should know.', mythsText: 'At Respira Usera, we believe prevention works better when people speak normally: with real examples, without humiliating anyone and without selling smoke.', myth1Title: '“It is natural, so it does not harm you.”', myth1Text: 'Natural does not mean safe. It also depends on age, frequency, amount of THC and whether it is mixed with other substances.', myth2Title: '“I control it, I will not get hooked.”', myth2Text: 'Dependence can appear little by little: when you need it to sleep, disconnect, eat or be with your friends.', myth3Title: '“It only affects you while you are high.”', myth3Text: 'It can affect performance, concentration and motivation even when it no longer feels like you are under its effects.',
+        activitiesEyebrow: 'What we do', activitiesTitle: 'Plans to change the atmosphere.', activitiesDesc: 'The idea is to offer real alternatives: sport, art, conversation and support. Because saying “do not smoke” without offering anything else does not help much.', dayMonday: 'Monday', dayWednesday: 'Wednesday', dayFriday: 'Friday', dayAlways: 'Always', activity1Title: 'Honest talks', activity1Text: 'Short spaces to talk about peer pressure, anxiety, use and decisions.', activity2Title: 'Sport in Pradolongo', activity2Text: 'Meetups to move, clear your head and meet people without smoke involved.', activity3Title: 'Art against smoke', activity3Text: 'Posters, videos, photography and music to send messages from the neighbourhood itself.', activity4Title: 'Close support', activity4Text: 'Guidance for young people or families who do not know how to start a conversation.',
+        quizEyebrow: 'Quick question', quizTitle: 'What is a warning sign?', quizText: 'Choose the correct answer. It is a mini test so the website has something interactive.', answer1: 'Smoking only on holidays and forgetting about it afterwards.', answer2: 'Needing to smoke to sleep, relax or be with friends.', answer3: 'Talking about it with someone you trust.', correctMsg: 'Correct: when a substance becomes necessary to function, it is a warning sign.', wrongMsg: 'Almost. The warning sign is needing to smoke to sleep, relax or socialise.',
+        contactEyebrow: 'Take part', contactTitle: 'Help Usera breathe better.', contactText: 'Sign up as a volunteer, suggest an activity or ask for information. This form is an example and does not send real data.', namePlaceholder: 'Your name', emailPlaceholder: 'Your email', selectDefault: 'I want to...', selectVolunteer: 'Volunteer', selectActivity: 'Suggest an activity', selectInfo: 'Ask for information', selectSchool: 'Collaborate from my school', messagePlaceholder: 'Write your message', sendButton: 'Send message', formMsg: 'Message prepared. On a real website it would connect to an email or database.',
+        footerLeft: '© 2026 Respira Usera · Fictional youth association for a school campaign', footerRight: 'Information based on public health sources:'
+      },
+
+      fr: {
+        langName: 'Français', ariaHome: 'Aller à l’accueil', ariaLanguage: 'Changer de langue', ariaMenu: 'Ouvrir le menu', ariaQuiz: 'Quiz rapide', menu: 'Menu',
+        navRisks: 'Risques', navMyths: 'Mythes', navActivities: 'Activités', navJoin: 'Participer',
+        badge: 'Association jeunesse de Usera · Madrid',
+        heroTitle: 'À Usera, on respire mieux sans fumée.',
+        heroText: 'Nous ne sommes pas là pour juger. Nous voulons parler clairement : les joints peuvent affecter la mémoire, la concentration, l’humeur, les études et la sécurité. Être informé, c’est aussi être libre.',
+        ctaJoin: 'Je veux participer', ctaMyths: 'Voir les mythes rapides',
+        posterEyebrow: 'Campagne de quartier', posterTitle: 'Moins de fumée. Plus de projets.', posterText: 'Ateliers, discussions et activités pour les jeunes de Usera qui veulent prendre soin d’eux sans se sentir jugés.', statText: 'Le cerveau continue de se développer jusqu’à environ 25 ans. C’est pourquoi commencer jeune peut avoir plus d’impact.',
+        risksEyebrow: 'L’essentiel', risksTitle: 'Ce n’est pas juste “un joint et c’est tout”.', risksDesc: 'Le problème n’est pas de faire peur. Le problème, c’est que beaucoup commencent en pensant que ce n’est rien, puis remarquent des changements.', card1Title: 'Cela peut toucher la tête', card1Text: 'Le cannabis peut affecter l’attention, la mémoire, l’apprentissage et la prise de décisions, exactement ce dont tu as besoin pour étudier et vivre tranquillement.', card2Title: 'Cela ne détend pas toujours', card2Text: 'Chez certaines personnes, cela peut provoquer anxiété, paranoïa, baisse de moral ou sensation de perdre le contrôle, surtout avec une consommation forte ou précoce.', card3Title: 'Conduire n’est pas un jeu', card3Text: 'Consommer peut réduire les réflexes, la coordination et l’attention. Si l’on mélange avec l’alcool, le risque augmente encore.',
+        mythsEyebrow: 'Sans morale', mythsTitle: 'Ce qu’on dit dans le quartier vs. ce qu’il faut savoir.', mythsText: 'À Respira Usera, nous pensons que la prévention marche mieux quand on parle normalement : avec des exemples réels, sans humilier personne et sans vendre du rêve.', myth1Title: '“C’est naturel, donc ce n’est pas dangereux.”', myth1Text: 'Naturel ne veut pas dire sûr. Cela dépend aussi de l’âge, de la fréquence, du taux de THC et des mélanges avec d’autres substances.', myth2Title: '“Je contrôle, je ne vais pas devenir accro.”', myth2Text: 'La dépendance peut arriver peu à peu : quand tu en as besoin pour dormir, déconnecter, manger ou être avec tes amis.', myth3Title: '“Ça n’agit que quand tu es défoncé.”', myth3Text: 'Cela peut affecter le rendement, la concentration et la motivation même quand tu n’as plus l’impression d’être sous effet.',
+        activitiesEyebrow: 'Ce que nous faisons', activitiesTitle: 'Des plans pour changer l’ambiance.', activitiesDesc: 'L’idée est de proposer de vraies alternatives : sport, art, conversation et aide. Parce que dire “ne fume pas” sans rien proposer d’autre ne sert pas à grand-chose.', dayMonday: 'Lundi', dayWednesday: 'Mercredi', dayFriday: 'Vendredi', dayAlways: 'Toujours', activity1Title: 'Discussions sans filtre', activity1Text: 'Des moments courts pour parler de pression sociale, d’anxiété, de consommation et de décisions.', activity2Title: 'Sport à Pradolongo', activity2Text: 'Des rencontres pour bouger, se vider la tête et rencontrer des gens sans fumée.', activity3Title: 'Art contre la fumée', activity3Text: 'Affiches, vidéos, photographie et musique pour lancer des messages depuis le quartier.', activity4Title: 'Aide proche', activity4Text: 'Orientation pour les jeunes ou les familles qui ne savent pas comment commencer une conversation.',
+        quizEyebrow: 'Question rapide', quizTitle: 'Quel est un signal d’alerte ?', quizText: 'Choisis la bonne réponse. C’est un mini test pour rendre le site interactif.', answer1: 'Fumer seulement pendant les vacances puis oublier.', answer2: 'Avoir besoin de fumer pour dormir, se détendre ou être avec ses amis.', answer3: 'En parler avec une personne de confiance.', correctMsg: 'Correct : quand une substance devient nécessaire pour fonctionner, c’est un signal d’alerte.', wrongMsg: 'Presque. Le signal d’alerte est d’avoir besoin de fumer pour dormir, se détendre ou socialiser.',
+        contactEyebrow: 'Participe', contactTitle: 'Aide Usera à mieux respirer.', contactText: 'Inscris-toi comme bénévole, propose une activité ou demande des informations. Ce formulaire est un exemple et n’envoie pas de vraies données.', namePlaceholder: 'Ton nom', emailPlaceholder: 'Ton email', selectDefault: 'Je veux...', selectVolunteer: 'Être bénévole', selectActivity: 'Proposer une activité', selectInfo: 'Demander des informations', selectSchool: 'Collaborer depuis mon établissement', messagePlaceholder: 'Écris ton message', sendButton: 'Envoyer le message', formMsg: 'Message préparé. Sur un vrai site, il serait connecté à un email ou à une base de données.',
+        footerLeft: '© 2026 Respira Usera · Association jeunesse fictive pour une campagne scolaire', footerRight: 'Informations basées sur des sources de santé publique :'
+      }
+    };
+
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    const langToggle = document.getElementById('langToggle');
+    const langMenu = document.getElementById('langMenu');
+    const currentLang = document.getElementById('currentLang');
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    const quizResult = document.getElementById('quizResult');
+    let selectedLang = localStorage.getItem('respiraUseraLang') || 'es';
+
+    function setLanguage(lang) {
+      selectedLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.title = lang === 'es'
+        ? 'Respira Usera | Asociación contra el consumo de porros'
+        : lang === 'en'
+          ? 'Respira Usera | Association against cannabis use'
+          : 'Respira Usera | Association contre la consommation de cannabis';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (t[key]) el.setAttribute('aria-label', t[key]);
+      });
+
+      document.querySelectorAll('.lang-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      currentLang.textContent = t.langName;
+      quizResult.textContent = '';
+      document.querySelectorAll('.answer').forEach((btn) => btn.classList.remove('correct', 'wrong'));
+      formMsg.textContent = '';
+      localStorage.setItem('respiraUseraLang', lang);
+    }
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+    document.querySelectorAll('nav a').forEach((link) => {
+      link.addEventListener('click', () => nav.classList.remove('open'));
+    });
+
+    langToggle.addEventListener('click', () => {
+      langMenu.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.lang-option').forEach((button) => {
+      button.addEventListener('click', () => {
+        setLanguage(button.dataset.lang);
+        langMenu.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.language-switcher')) {
+        langMenu.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.answer').forEach((answer) => {
+      answer.addEventListener('click', () => {
+        const t = translations[selectedLang];
+        document.querySelectorAll('.answer').forEach((btn) => btn.classList.remove('correct', 'wrong'));
+
+        if (answer.dataset.correct === 'true') {
+          answer.classList.add('correct');
+          quizResult.textContent = t.correctMsg;
+        } else {
+          answer.classList.add('wrong');
+          quizResult.textContent = t.wrongMsg;
+        }
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formMsg.textContent = translations[selectedLang].formMsg;
+      form.reset();
+    });
+
+    setLanguage(selectedLang);
+  </script>
+</body>
+</html>
